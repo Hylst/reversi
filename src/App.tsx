@@ -103,6 +103,7 @@ function Footer() {
         Créateur de l'app :{" "}
         <span className="font-semibold text-slate-300">Hylst - Geoffroy</span>{" "}
         avec l'aide d'une IA
+        <span className="block">Graphismes générés par IA</span>
       </p>
       <style>{`
         @keyframes fadeIn {
