@@ -26,7 +26,7 @@ export function Toolbar() {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
       <IconButton
         active={musicOn}
         onClick={() => {
@@ -80,10 +80,11 @@ function IconButton({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       title={title}
       aria-label={title}
-      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all border ${
+      className={`min-h-11 min-w-11 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-all border ${
         active
           ? "bg-white/10 border-violet-400/50 text-white shadow-lg"
           : "bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:text-white"

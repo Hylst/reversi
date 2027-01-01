@@ -10,3 +10,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
 }
+
+.coarse-visible {
+  display: none;
+}
+@media (pointer: coarse) {
+  .coarse-visible {
+    display: block;
+  }
+}

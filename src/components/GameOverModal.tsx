@@ -14,7 +14,7 @@ export function GameOverModal() {
       {userWon && <Confetti />}
 
       <div
-        className="relative rounded-3xl p-8 max-w-sm w-full shadow-2xl animate-[mPop_0.4s_cubic-bezier(0.34,1.56,0.64,1)]"
+        className="relative rounded-3xl p-5 sm:p-8 max-w-sm w-full shadow-2xl animate-[mPop_0.4s_cubic-bezier(0.34,1.56,0.64,1)]"
         style={{
           background: "linear-gradient(135deg, rgba(30,41,59,0.98) 0%, rgba(15,23,42,1) 100%)",
           border: "1px solid rgba(255,255,255,0.12)",
@@ -48,11 +48,12 @@ export function GameOverModal() {
         </div>
 
         <button
+          type="button"
           onClick={() => {
             playClick();
             reset();
           }}
-          className="mt-6 w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-violet-500 to-indigo-600 text-white shadow-lg shadow-indigo-900/50 hover:shadow-xl hover:scale-[1.02] transition-all"
+          className="mt-6 min-h-11 w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-violet-500 to-indigo-600 text-white shadow-lg shadow-indigo-900/50 hover:shadow-xl hover:scale-[1.02] transition-all"
         >
           ⟳ Rejouer
         </button>

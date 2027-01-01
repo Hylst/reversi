@@ -26,7 +26,7 @@ export function Sidebar() {
   const currentLevel = LEVELS.find((l) => l.level === level) ?? LEVELS[2];
 
   return (
-    <div className="flex flex-col gap-4 w-full lg:w-80">
+    <div className="flex flex-col gap-4 w-full md:w-72 lg:w-80 shrink-0">
       {/* Score */}
       <Panel>
         <div className="flex items-center justify-between mb-3">
@@ -156,16 +156,19 @@ export function Sidebar() {
                 {currentLevel.name}
               </span>
             </div>
-            <div className="grid grid-cols-6 gap-1">
+            <div className="grid grid-cols-3 gap-2">
               {LEVELS.map((l) => (
                 <button
                   key={l.level}
+                  type="button"
                   onClick={() => {
                     playClick();
                     setLevel(l.level);
                   }}
                   title={`${l.name} : ${l.desc}`}
-                  className={`py-2 rounded-lg text-xs font-bold transition-all ${
+                  aria-label={`Niveau ${l.level} : ${l.name}`}
+                  aria-pressed={level === l.level}
+                  className={`min-h-11 py-2 rounded-lg text-xs font-bold transition-all ${
                     level === l.level
                       ? "bg-gradient-to-b from-violet-500 to-indigo-600 text-white shadow-lg shadow-indigo-900/50 scale-105"
                       : "bg-slate-700/60 text-slate-300 hover:bg-slate-600/60"
@@ -182,21 +185,23 @@ export function Sidebar() {
 
           <div className="grid grid-cols-2 gap-2 pt-1">
             <button
+              type="button"
               onClick={() => {
                 playClick();
                 undo();
               }}
               disabled={history.length < 2 || isAITurn}
-              className="py-2.5 rounded-lg text-sm font-semibold bg-slate-700/60 text-slate-200 hover:bg-slate-600/60 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="min-h-11 py-2.5 rounded-lg text-sm font-semibold bg-slate-700/60 text-slate-200 hover:bg-slate-600/60 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
             >
               ↩ Annuler
             </button>
             <button
+              type="button"
               onClick={() => {
                 playClick();
                 reset();
               }}
-              className="py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-violet-500 to-indigo-600 text-white hover:shadow-lg hover:shadow-indigo-900/50 transition-all"
+              className="min-h-11 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-violet-500 to-indigo-600 text-white hover:shadow-lg hover:shadow-indigo-900/50 transition-all"
             >
               ⟳ Nouvelle
             </button>
@@ -210,7 +215,7 @@ export function Sidebar() {
 function Panel({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="rounded-2xl p-5 shadow-2xl border border-white/10"
+      className="rounded-2xl p-4 sm:p-5 shadow-2xl border border-white/10"
       style={{
         background:
           "linear-gradient(135deg, rgba(30,41,59,0.75) 0%, rgba(15,23,42,0.85) 100%)",
@@ -300,8 +305,10 @@ function ColorButton({
   const black = color === BLACK;
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all ${
+      aria-pressed={active}
+      className={`min-h-11 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-semibold transition-all ${
         active
           ? "bg-white/10 text-white ring-2 ring-violet-400 ring-offset-2 ring-offset-slate-900"
           : "bg-slate-700/60 text-slate-300 hover:bg-slate-600/60"

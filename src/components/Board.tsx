@@ -29,7 +29,7 @@ export function Board() {
 
       {/* Cadre en bois du plateau */}
       <div
-        className="relative rounded-2xl p-3 sm:p-4"
+        className="relative rounded-2xl p-2 sm:p-4"
         style={{
           background:
             "linear-gradient(145deg, #3a2418 0%, #2a1a10 50%, #1a0f08 100%)",
@@ -39,48 +39,50 @@ export function Board() {
       >
         {/* Liseré doré */}
         <div
-          className="rounded-xl p-2 sm:p-3"
+          className="rounded-xl p-1.5 sm:p-3"
           style={{
             background:
               "linear-gradient(145deg, #1b4332 0%, #081c15 100%)",
             boxShadow: "inset 0 0 0 2px rgba(212,175,55,0.25)",
           }}
         >
-          {/* Coordonnées du haut */}
-          <div className="flex pl-6 sm:pl-7 pr-1 mb-1">
-            {Array.from({ length: BOARD_SIZE }).map((_, c) => (
-              <div
-                key={c}
-                className="flex-1 text-center text-[10px] sm:text-xs font-bold text-amber-200/50"
-              >
-                {String.fromCharCode(65 + c)}
+          <div className="w-full max-w-full overflow-x-auto touch-pan-x pb-1">
+            <div className="min-w-[379px]">
+              {/* Coordonnées du haut */}
+              <div className="flex pl-5 sm:pl-7 mb-1">
+                {Array.from({ length: BOARD_SIZE }).map((_, c) => (
+                  <div
+                    key={c}
+                    className="flex-1 text-center text-[10px] sm:text-xs font-bold text-amber-200/50"
+                  >
+                    {String.fromCharCode(65 + c)}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          <div className="flex">
-            {/* Coordonnées de gauche */}
-            <div className="flex flex-col w-5 sm:w-6 mr-1">
-              {Array.from({ length: BOARD_SIZE }).map((_, r) => (
-                <div
-                  key={r}
-                  className="flex-1 flex items-center justify-center text-[10px] sm:text-xs font-bold text-amber-200/50"
-                >
-                  {r + 1}
+              <div className="flex">
+                {/* Coordonnées de gauche */}
+                <div className="flex flex-col w-4 sm:w-6 mr-1">
+                  {Array.from({ length: BOARD_SIZE }).map((_, r) => (
+                    <div
+                      key={r}
+                      className="flex-1 flex items-center justify-center text-[10px] sm:text-xs font-bold text-amber-200/50"
+                    >
+                      {r + 1}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
 
-            {/* Grille */}
-            <div
-              className="relative grid flex-1 gap-px rounded-lg overflow-hidden"
-              style={{
-                gridTemplateColumns: `repeat(${BOARD_SIZE}, minmax(0, 1fr))`,
-                aspectRatio: "1 / 1",
-                background: "rgba(8,28,21,0.6)",
-                boxShadow: "inset 0 0 30px rgba(0,0,0,0.6)",
-              }}
-            >
+                {/* Grille */}
+                <div
+                  className="relative grid min-w-[359px] flex-1 gap-px rounded-lg overflow-hidden"
+                  style={{
+                    gridTemplateColumns: `repeat(${BOARD_SIZE}, minmax(44px, 1fr))`,
+                    aspectRatio: "1 / 1",
+                    background: "rgba(8,28,21,0.6)",
+                    boxShadow: "inset 0 0 30px rgba(0,0,0,0.6)",
+                  }}
+                >
               {board.map((row, r) =>
                 row.map((cell, c) => {
                   const flipInfo = flipMap.get(`${r},${c}`);
@@ -91,9 +93,10 @@ export function Board() {
                   return (
                     <button
                       key={`${r}-${c}`}
+                      type="button"
                       onClick={() => play(r, c)}
                       disabled={!valid || isAITurn || flipping.length > 0}
-                      className={`group relative aspect-square flex items-center justify-center transition-all duration-150 ${
+                      className={`group relative aspect-square min-h-11 min-w-11 flex items-center justify-center transition-all duration-150 ${
                         showHint ? "cursor-pointer" : "cursor-default"
                       } ${valid && isHuman ? "hover:brightness-125" : ""}`}
                       style={{
@@ -101,7 +104,7 @@ export function Board() {
                           ? "linear-gradient(135deg, #2d6a4f 0%, #226047 100%)"
                           : "linear-gradient(135deg, #2a624a 0%, #1f5942 100%)",
                       }}
-                      aria-label={`Case ${String.fromCharCode(65 + c)}${r + 1}`}
+                      aria-label={`Case ${String.fromCharCode(65 + c)}${r + 1}${showHint ? ", coup possible" : ""}`}
                     >
                       {/* Points de repère (cases standard) */}
                       {((r === 2 && c === 2) ||
@@ -145,9 +148,15 @@ export function Board() {
                 })
               )}
             </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      <p className="coarse-visible mt-2 text-center text-[11px] font-medium text-emerald-200/70">
+        Glissez la grille horizontalement pour voir les colonnes A à H.
+      </p>
 
       <style>{`
         @keyframes lastPulse {

@@ -20,14 +20,14 @@ export default function App() {
           backgroundAttachment: "fixed",
         }}
       >
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:py-8">
-          <div className="flex items-center justify-between gap-3">
+        <div className="mx-auto max-w-6xl px-3 py-4 sm:px-4 sm:py-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Header />
             <Toolbar />
           </div>
 
-          <div className="mt-5 sm:mt-7 flex flex-col lg:flex-row gap-6 items-start justify-center">
-            <div className="w-full max-w-[620px] mx-auto lg:mx-0 relative">
+          <div className="mt-4 sm:mt-7 flex flex-col md:flex-row gap-4 sm:gap-6 items-start justify-center">
+            <div className="w-full max-w-[620px] mx-auto md:mx-0 md:flex-1 md:min-w-0 relative">
               <Board />
               <PassBanner />
             </div>
@@ -44,7 +44,7 @@ export default function App() {
 
 function Header() {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-3">
       <div
         className="h-11 w-11 rounded-xl flex items-center justify-center shadow-lg shrink-0"
         style={{
@@ -65,8 +65,8 @@ function Header() {
           <path d="M12 3a9 9 0 0 1 0 18" fill="currentColor" stroke="none" />
         </svg>
       </div>
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
+      <div className="min-w-0">
+        <h1 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
           Reversi
           <span className="text-emerald-400"> · Othello</span>
         </h1>
@@ -93,8 +93,8 @@ function PassBanner() {
 function Footer() {
   return (
     <div className="mt-8 text-center space-y-2">
-      <p className="text-xs text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        Cliquez sur une case mise en surbrillance pour poser un pion. Encerclez
+      <p className="text-xs text-slate-400 max-w-2xl mx-auto leading-relaxed px-2">
+        Cliquez ou touchez une case mise en surbrillance pour poser un pion. Encerclez
         les pions adverses (en ligne, en colonne ou en diagonale) pour les
         retourner à votre couleur. Le joueur possédant le plus de pions à la fin
         de la partie l'emporte.
